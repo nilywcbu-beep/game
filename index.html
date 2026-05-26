@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最後的提案 Final_Final_v2_絕對不改_copy.psd</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --accent-color: #00ffcc;
+            --horror-color: #ff0033;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: background-color 0.5s ease;
+        }
+
+        #game-container {
+            max-width: 700px;
+            width: 100%;
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border-left: 5px solid var(--accent-color);
+            position: relative;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        #status-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 20px;
+            background: #222;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        #sanity-display {
+            font-weight: bold;
+            color: #ff9900;
+        }
+
+        #story-text {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            white-space: pre-line;
+        }
+
+        .choices-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        button {
+            background: #2a2a2a;
+            color: var(--text-color);
+            border: 1px solid #444;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background: var(--accent-color);
+            color: #000;
+            font-weight: bold;
+            transform: translateX(5px);
+        }
+
+        /* 特效樣式 */
+        .horror-text {
+            color: var(--horror-color);
+            font-weight: bold;
+            background-color: #000;
+            padding: 2px 6px;
+            animation: blink 0.3s infinite alternate;
+        }
+
+        .glitch {
+            font-weight: bold;
+            color: #ff0000;
+            text-shadow: 2px 2px #00ffff;
+        }
+
+        @keyframes blink {
+            0% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+
+        /* 網頁震動效果 */
+        .shake {
+            animation: shakeAnim 0.1s infinite;
+        }
+
+        @keyframes shakeAnim {
+            0% { transform: translate(2px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(0px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(2px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(2px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <h1>Final_Final_v2_絕對不改_copy.psd</h1>
+    <div id="status-bar">
+        <span>當前狀態: 視網膜剝離邊緣</span>
+        <span>理性值 (Sanity): <span id="sanity-display">100</span>%</span>
+    </div>
+    
+    <div id="story-text">
+        </div>
+
+    <div id="choices" class="choices-container">
+        </div>
+</div>
+
+<script>
+    // 遊戲狀態
+    let sanity = 100;
+    let currentStep = "start";
+
+    // 劇情腳本資料庫
+    const storyData = {
+        start: {
+            text: "現在是凌晨兩點半。辦公室裡只剩下螢幕運作的嗡嗡聲，以及你逐漸微弱的心跳聲。\n\n你盯著 Adobe Illustrator 裡面那個已經有 150 個圖層、記憶體快要體內脂肪一樣爆掉的檔案。此時，Skype 傳來了熟悉的『登登登』音效。是老闆。\n\n老闆：『那個...客戶剛剛說，希望整體的風格能再「大氣」一點，色彩要「低調的奢華」，然後幫我把字體改成「新細明體」再加粗，半小時後進稿，客戶在等。』",
+            choices: [
+                { text: "冷靜回覆：『好的，我試試看。』並默默把字體改成微軟正黑體微調。", next: "step_2_calm", sanityMod: -10 },
+                { text: "直接在心裡把老闆過濾掉，把色彩飽和度直接拉到 100% 瘋狂抗議。", next: "step_2_angry", sanityMod: -25 },
+                { text: "當作沒看到。在視窗打上：『cmyk都不懂還想要奢華？<span class='horror-text'>去死吧</span>』，但沒有送出。", next: "step_2_insane", sanityMod: -5 }
+            ]
+        },
+        step_2_calm: {
+            text: "半小時過去了。你用精湛的技巧敷衍了過去。正當你以為可以按開存檔時，客戶直接拉了一個微信群組把你加進去。\n\n客戶：『設計師，剛剛看過那版了，感覺不對。我要的那種奢華，是像香奈兒那種黑，但又要有五彩斑斕的感覺。你懂吧？還有，Logo 幫我放大十倍，但不要擋到後面的背景，謝謝！』\n\n你的右眼皮開始劇烈跳動。你感覺到胃酸在倒流。",
+            choices: [
+                { text: "在網路上搜尋『如何用光學原理實現五彩斑斕的黑』並嘗試疊加圖層混色。", next: "step_3_logic", sanityMod: -20 },
+                { text: "直接把 Logo 放大到滿版，不透明度設為 1%。『看不看定義靠你的靈魂！』", next: "step_3_troll", sanityMod: -30 },
+                { text: "在群組回覆：『<span class='horror-text'>你眼睛瞎了是不是？</span>』然後立刻高竿地收回訊息，假裝是貼錯。", next: "step_3_glitch", sanityMod: -15 }
+            ]
+        },
+        step_2_angry: {
+            text: "你把飽和度拉爆的稿子傳過去後，老闆不到一分鐘就打了語音過來。\n\n老闆：『你在衝三小？這顏色太刺眼了吧！客戶說他們是要賣高端靈骨塔，不是要辦電子花車！你到底有沒有美感？客戶如果跑了，你這個月的專案獎金就沒了！』\n\n你握著滑鼠的手在發抖。螢幕上的 RGB 數值彷彿變成了<span class='glitch'>血紅色</span>。",
+            choices: [
+                { text: "深呼吸，道歉：『對不起，我立刻改成 CMYK 安全色。』", next: "step_3_logic", sanityMod: -15 },
+                { text: "怒吼：『靈骨塔配霓虹燈不是剛好嗎！提早體驗天堂！』然後掛電話。", next: "step_3_fight", sanityMod: -40 }
+            ]
+        },
+        step_2_insane: {
+            text: "你盯著那個沒送出的對話框，神智開始有些恍惚。就在這時，你的電腦突然跳出『記憶體不足，一分鐘後即將自動關閉應用程式』。\n\n天哪！你從剛剛到現在，因為圖層太多，<span class='horror-text'>完全沒有存檔！</span>\n同時，客戶傳來訊息：『對了，剛剛那個不急，但我希望明早八點能在我的信箱看到 5 個不同風格的提案喔！』",
+            choices: [
+                { text: "瘋狂按下 Ctrl + S，祈求上天保佑軟體不要崩潰。", next: "step_3_crash", sanityMod: -30 },
+                { text: "放棄思考。看著倒數計時，心裡響起麥當勞歡樂送音樂。", next: "step_3_giveup", sanityMod: -10 }
+            ]
+        },
+        step_3_logic: {
+            text: "凌晨三點四十五分。你用盡了畢生所學的色彩學與排版心理學，做出了極致完美的妥協。你把檔案寄出，並附帶了一篇 500 字的設計理念說明，解釋為什麼不能在新細明體下加粗。\n\n五分鐘後，客戶回覆：『字那麼多我看不懂。字體還是幫我換成標楷體好了，比較有台灣本土親切感。另外，這張照片裡的貓，能不能讓牠的頭<span class='glitch'>轉過來正面</span>對著鏡頭？』（註：那是一張不可修改的圖庫素材側影貓）。",
+            choices: [
+                { text: "默默開啟 Photoshop，用生成式 AI 拼湊出一隻詭異的正面的貓頭。", next: "step_4_final_push", sanityMod: -25 },
+                { text: "打給客戶：『那是照片！不是 3D 建模！那是死貓！你腦袋也是死的嗎！』", next: "step_4_murder_route", sanityMod: -50 }
+            ]
+        },
+        step_3_troll: {
+            text: "你徹底開擺了。你把 Logo 放大到遮蔽一切，背景直接放了一張長輩圖，並用微軟正黑體寫上大大的『大氣、奢華、感恩、讚嘆』。\n\n想不到，微信群組裡沉寂了十分鐘。\n客戶：『欸！這個有感覺！這就是我們要的衝突美學！老闆，你們家設計師真的是天才！』\n\n...等等，這也可以？你的專業尊嚴在這一刻被踐踏得粉碎。你到底是誰？你在做什麼？",
+            choices: [
+                { text: "流下屈辱的眼淚，繼續順著這個低能風格優化細節。", next: "step_4_rich_route", sanityMod: -20 },
+                { text: "無法接受這種審美凌遲，這比殺了你還難受。你決定把檔案砍掉重練。", next: "step_4_final_push", sanityMod: -35 }
+            ]
+        },
+        step_3_glitch: {
+            text: "訊息收回了，但群組死寂一片。你感覺到空氣凝結了。\n突然，你的 Photoshop 開始瘋狂閃爍，圖層面板的名稱全部自動變成了：\n<span class='horror-text'>【REVISE_OR_DIE】</span>\n<span class='horror-text'>【聽話】</span>\n<span class='horror-text'>【改到我滿意】</span>\n\n這絕對是幻覺。你揉了揉眼睛，發現螢幕上反射出你自己的臉，但鏡子裡的你，嘴唇正無聲地說著：『改……改……』",
+            choices: [
+                { text: "管他的，一定是太累了。喝乾第三罐能量飲料，繼續通宵。", next: "step_4_final_push", sanityMod: -30 },
+                { text: "撐不住了。站起來，走到窗邊看著高樓下的夜景，突然覺得風好涼。", next: "step_4_jump_route", sanityMod: -50 }
+            ]
+        },
+        step_3_fight: {
+            text: "你掛了老闆電話。辦公室的市話立刻響了起來，一聲比一聲刺耳。你的手機也在震動，客戶、老闆、AE 的訊息排山倒海而來。\n『你在幹嘛？』\n『不想幹了是不是？』\n『<span class='horror-text'>你逃不掉的</span>』\n\n你的世界只剩下紅色的警告與震動。你感覺到大腦有一根線，『啪』的一聲斷了。",
+            choices: [
+                { text: "拿起辦公桌上的美工刀，眼神空洞地走出辦公室，攔計程車前往客戶公司……", next: "step_4_murder_route", sanityMod: -99 },
+                { text: "跪在地上大哭，然後把所有電子設備砸爛。", next: "step_4_insane_end", sanityMod: -50 }
+            ]
+        },
+        step_3_crash: {
+            text: "你瘋狂按 Ctrl + S。但是，命運的彩虹球開始旋轉。\n螢幕一黑。\n『Adobe Illustrator 發生未知錯誤，即將關閉。』\n\n你過去 8 個小時的心血、150 個沒平面化的向量圖層、完美的鋼筆路徑……全部化為烏有。而資源回收桶裡，空無一物。視窗正中央留著一個系統錯誤碼：<span class='glitch'>0x666_HELL</span>",
+            choices: [
+                { text: "微笑了起來。默默關掉電腦，收拾包包，直接下班。", next: "step_4_enlighten", sanityMod: +50 },
+                { text: "對著螢幕瘋狂尖叫，開始用頭撞擊鍵盤。", next: "step_4_insane_end", sanityMod: -60 }
+            ]
+        },
+        step_3_giveup: {
+            text: "你放棄了。你躺在辦公室的地毯上，看著輕鋼架天花板。什麼 Pantone 色號、什麼去背、什麼字體對齊，在宇宙的尺度面前都不過是塵埃。\n\n這時，你聽到主管的辦公室傳來腳步聲。老闆一邊講著電話一邊走出來：『對對對，那個設計師還在改，我會盯死他，不給他睡……』",
+            choices: [
+                { text: "爬起來，拿起鍵盤當作武器，狠狠砸向老闆的後腦勺。", next: "step_4_murder_route", sanityMod: -99 },
+                { text: "繼續裝死，假裝自己是一具已經平面化的屍體。", next: "step_4_zombie_route", sanityMod: -20 }
+            ]
+        },
+
+        // 第四階段 / 走向結局的分歧
+        step_4_final_push: {
+            text: "清晨五點。你終於完成了最終版。這個檔案集合了客戶的低能審美、老闆的壓榨、以及你僅存的靈魂。\n你命名為：『Final_Final_v3_這版不對我就離職.pdf』，然後按下了傳送。\n\n現在，你坐在椅子上，等待命運的審判。你的理性值殘破不堪。窗外，第一道曙光照進辦公室。",
+            choices: [
+                { text: "看結果...", next: "eval_final" }
+            ]
+        },
+        step_4_murder_route: {
+            text: "憤怒吞噬了你。你已經不再是那個任人宰割的像素奴隸了。你手握著沉重的機械鍵盤（或者是鋒利的美工刀），內心充滿了前所未有的平靜與愉悅……\n\n<span class='horror-text'>「客戶想要紅色是吧？那我就給他最純粹的紅色……」</span>",
+            choices: [
+                { text: "看結果...", next: "ending_murder" }
+            ]
+        },
+        step_4_rich_route: {
+            text: "你向市場妥協了。你做出了生平最醜、最沒質感、但客戶最愛的垃圾設計。沒想到這個設計在網路上意外爆紅，被譽為『新時代後現代反諷主義神作』。\n客戶高興得直接給你砸了十萬獎金，並簽下了年度大約。",
+            choices: [
+                { text: "看結果...", next: "ending_rich" }
+            ]
+        },
+        step_4_jump_route: {
+            text: "你站在高處。風吹過你因為熬夜而油膩的頭髮。你腦子裡閃過無數個畫面：沒對齊的錨點、被拉伸變形的字體、永遠賺不到的加班費。\n如果從這裡跳下去……是不是就不用再改稿了？\n是不是……就能強制作業系統登出了？",
+            choices: [
+                { text: "看結果...", next: "ending_jump" }
+            ]
+        },
+        step_4_insane_end: {
+            text: "你瘋了。你把衣服脫光，用奇異筆在自己身上畫滿了裁切線與去背用的去背網格。你一邊跑一邊大喊：『我是向量圖！我是 CMYK 100% 的純黑！不要拉伸我！』\n同事早上來上班時，看到你正試圖吃掉印表機裡的碳粉。",
+            choices: [
+                { text: "看結果...", next: "ending_insane" }
+            ]
+        },
+        step_4_enlighten: {
+            text: "當檔案消失的那一刻，你突然悟道了。這不是毀滅，這是解脫。沒有檔案，就沒有修改；沒有修改，就沒有傷害。\n你微笑著走出公司大門，早晨的空氣真新鮮。手機還在口袋裡瘋狂震動，但你直接把它丟進了路邊的垃圾桶。",
+            choices: [
+                { text: "看結果...", next: "ending_freedom" }
+            ]
+        },
+        step_4_zombie_route: {
+            text: "你沒有反抗，也沒有瘋狂。你只是死去了靈魂。你默默爬起來，機械式地繼續點擊滑鼠。你成了辦公室的幽靈。你不再有審美，不再有憤怒，客戶說什麼，你就按什麼。你成了一台活生生的 Photoshop 機器。",
+            choices: [
+                { text: "看結果...", next: "ending_zombie" }
+            ]
+        }
+    };
+
+    // 結局內容庫
+    const endings = {
+        ending_murder: {
+            title: "【壞結局：超越極限的血色向量】",
+            text: "隔天社會新聞頭條：『知名設計師因字體問題深夜持美工刀夜襲客戶經理』。\n在法庭上，你堅稱自己只是在幫客戶進行「局部去背」與「實體裁切」。你被判處無期徒刑。\n\n在監獄裡，你用血在牆上畫滿了精準的對齊線。至少，監獄裡沒有人會叫你把 Logo 放大十倍了。\n\n（理性值歸零，你成為了設計界的都市傳說。）"
+        },
+        ending_rich: {
+            title: "【好結局：向低能審美妥協的暴發戶】",
+            text: "你放下了設計師的尊嚴，成功掌握了「越醜客戶越愛」的財富密碼。你開了自己的設計公司，接了無數個低能專案，賺得盆滿缽滿。\n現在，換你坐在辦公室裡，對著你雇來的實習生說：『那個字體幫我換成新細明體，要那種五彩斑斕的黑，懂？』\n\n你活成了你最痛恨的樣子，但躺在錢堆裡哭泣的感覺，其實挺不錯的。"
+        },
+        ending_jump: {
+            title: "【壞結局：強制結束進程】",
+            text: "你選擇了登出人生。當你落下的那一刻，你的眼角流下淚水。因為你突然想起來：\n<span class='horror-text' style='font-size:1.5rem;'>X！我剛才好像按到存檔了！</span>\n\n然而一切都太遲了。你的生命在柏油路上平面化，化為一個無法再修改的圖層。\n\n（珍愛生命，改稿誠可貴，生命價更高。這只是個遊戲，請尋求協助！）"
+        },
+        ending_insane: {
+            title: "【壞結局：Ctrl + Z 無法回復的精神崩潰】",
+            text: "你徹底瘋了。你被送進了精神病院。每天的日常就是對著護理師大喊：『這個藥丸的包裝設計留白不夠！網格系統歪了！』\n院方為了安撫你，給了你一塊沒有插電的繪圖板。你每天在上面瘋狂作畫，自得其樂。\n\n在純白無瑕、沒有任何客戶的病房裡，你終於得到了真正的創作自由。"
+        },
+        ending_freedom: {
+            title: "【隱藏結局：自由的自由工作者】",
+            text: "你徹底頓悟，直接離職。你回到了鄉下，開了一間小小的雞蛋糕店。你的雞蛋糕形狀完全隨心所欲，沒有人會叫你『往左移兩像素』，也沒有人會對你的麵糰說『不夠大氣』。\n\n你賺的錢變少了，但你的頭髮長回來了，血壓正常了，生活重新有了顏色（而且是溫暖的 RGB 100% 幸福色）。你拯救了你自己。"
+        },
+        ending_zombie: {
+            title: "【普通結局：社畜的終極型態——設計行屍】",
+            text: "案子最後結案了。客戶很滿意，老闆拍了拍你的肩膀說：『辛苦了，共體時艱，明年幫你加薪 500 元。』\n你面無表情地下班，搭上捷運。你發現自己已經失去了對美感的感知能力。看著街上醜陋的招牌，你內心毫無波瀾。\n\n你沒有瘋，你只是死了。你明天依然會準時九點打卡，繼續當一具完美的爆肝設計屍。"
+        },
+        ending_normal: {
+            title: "【普通結局：肝還在，案子還在改】",
+            text: "早上九點，客戶回信了：『昨晚那版整體不錯！但我們老闆看過後覺得還是第一版好，我們用第一版直接出片吧！對了，第一版的字體幫我換一下……』\n\n你默默看著螢幕。生活還在繼續，改稿沒有盡頭。你熟練地吞下兩顆 B 群，點開了 `Final_v1.psd`。\n至少，你還活著，不是嗎？"
+        }
+    };
+
+    // 觸發恐怖一閃而過效果
+    function triggerFlashEffect() {
+        document.body.style.backgroundColor = "#ff0033";
+        document.body.classList.add("shake");
+        
+        setTimeout(() => {
+            document.body.style.backgroundColor = "#121212";
+            document.body.classList.remove("shake");
+        }, 150);
+    }
+
+    // 更新遊戲畫面
+    function updateGame() {
+        // 更新理性值顯示
+        document.getElementById("sanity-display").innerText = sanity;
+        
+        // 隨機觸發一閃而過的驚嚇效果 (當理性值低時機率變高)
+        if (sanity < 50 && Math.random() < 0.4) {
+            triggerFlashEffect();
+        }
+
+        // 判斷是否為最終統計關卡
+        if (currentStep === "eval_final") {
+            if (sanity <= 0) {
+                showEnding("ending_insane");
+            } else if (sanity > 0 && sanity <= 25) {
+                showEnding("ending_zombie");
+            } else if (sanity > 25 && sanity <= 60) {
+                showEnding("ending_normal");
+            } else {
+                showEnding("ending_freedom");
+            }
+            return;
+        }
+
+        // 判斷是否直接走向特定特殊結局
+        if (endings[currentStep]) {
+            showEnding(currentStep);
+            return;
+        }
+
+        const step = storyData[currentStep];
+        if (!step) return;
+
+        // 帶入文字
+        document.getElementById("story-text").innerHTML = step.text;
+
+        // 帶入選項
+        const choicesDiv = document.getElementById("choices");
+        choicesDiv.innerHTML = "";
+
+        step.choices.forEach(choice => {
+            const btn = document.createElement("button");
+            btn.innerHTML = choice.text;
+            btn.onclick = () => {
+                if (choice.sanityMod) {
+                    sanity += choice.sanityMod;
+                    if (sanity < 0) sanity = 0;
+                    if (sanity > 100) sanity = 100;
+                }
+                currentStep = choice.next;
+                updateGame();
+            };
+            choicesDiv.appendChild(btn);
+        });
+    }
+
+    // 顯示結局
+    function showEnding(endingKey) {
+        const ending = endings[endingKey];
+        document.getElementById("status-bar").style.display = "none";
+        
+        // 如果是壞結局，背景變深黑紅色
+        if (endingKey === "ending_murder" || endingKey === "ending_jump" || endingKey === "ending_insane") {
+            document.body.style.backgroundColor = "#050000";
+            document.getElementById("game-container").style.borderLeft = "5px solid #ff0033";
+        } else if (endingKey === "ending_rich" || endingKey === "ending_freedom") {
+            document.getElementById("game-container").style.borderLeft = "5px solid #00ff00";
+        }
+
+        let html = `<h2 style="color: var(--accent-color);">${ending.title}</h2>`;
+        html += `<p style="line-height:1.8; font-size:1.1rem; white-space:pre-line;">${ending.text}</p>`;
+        html += `<hr style="border:0; border-top:1px solid #333; margin:30px 0;">`;
+        html += `<p style="text-align:center; color:#888; font-style:italic;">感謝你參與這場充滿血淚的設計師夢魘遊戲。</p>`;
+        html += `<p style="text-align:center; color:#555; font-size:0.8rem;">願天下所有客戶都能自己學會 Photoshop。 遊戲結束。</p>`;
+        html += `<div style="text-align:center; margin-top:20px;"><button onclick="location.reload()" style="text-align:center; display:inline-block;">重新爆肝 (再次遊玩)</button></div>`;
+
+        document.getElementById("game-container").innerHTML = html;
+    }
+
+    // 初始化遊戲
+    updateGame();
+</script>
+
+</body>
+</html>
